@@ -1,7 +1,7 @@
 vcpkg_from_git(
     OUT_SOURCE_PATH SOURCE_PATH
     URL https://github.com/alandtse/CommonLibSSE-NG
-    REF 0174fa6c22c59a1bbd89dd01fae6d09d3f2aaef8
+    REF 89ef6b5c85c6a432885b732e1068236e5b4a1617
     HEAD_REF ng
 )
 
