@@ -1,7 +1,4 @@
 #include "Config/Common.h"
-#include <RE/B/BGSHazard.h>
-#include <RE/H/Hazard.h>
-#include <RE/T/TESObjectLIGH.h>
 namespace MPL::DynaForm::Hazard {
     struct HazardData {
         using Patch = RE::BGSHazardData;
