@@ -22,7 +22,7 @@ namespace MPL::DynaForm::Lights
         std::optional<bool> PortalStrict;
         std::optional<bool> InverseSquare;
         std::optional<bool> Linear;
-        using Patch = REX::EnumSet<RE::TES_LIGHT_FLAGS, std::uint32_t>;
+        using Patch = REX::TEnumSet<RE::TES_LIGHT_FLAGS, std::uint32_t>;
         void Apply(Patch* itm)
         {
             if (Dynamic) itm->set(*Dynamic, RE::TES_LIGHT_FLAGS::kDynamic);

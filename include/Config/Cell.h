@@ -22,7 +22,7 @@ namespace MPL::DynaForm::Cell
         std::optional<bool> Unknown13;
         std::optional<bool> Unknown14;
         std::optional<bool> SunlightShadows;
-        using Patch = REX::EnumSet<RE::TESObjectCELL::Flag, uint16_t>;
+        using Patch = REX::TEnumSet<RE::TESObjectCELL::Flag, uint16_t>;
         void Apply(Patch* itm)
         {
             if (IsInteriorCell) itm->set(*this->IsInteriorCell, RE::TESObjectCELL::Flag::kIsInteriorCell);

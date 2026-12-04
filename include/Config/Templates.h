@@ -80,7 +80,7 @@ namespace MPL::DynaForm::Template
         std::optional<bool> FogPower;
         std::optional<bool> FogMax;
         std::optional<bool> LightFadeDistance;
-        using Patch = REX::EnumSet<RE::INTERIOR_DATA::Inherit, uint32_t>;
+        using Patch = REX::TEnumSet<RE::INTERIOR_DATA::Inherit, uint32_t>;
         void Apply(Patch* itm)
         {
             if (this->AmbientColor) itm->set(*this->AmbientColor, RE::INTERIOR_DATA::Inherit::kAmbientColor);
