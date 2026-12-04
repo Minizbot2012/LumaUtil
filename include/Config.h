@@ -14,8 +14,10 @@
 #include <LumaService.h>
 #include <filesystem>
 #include <format>
+#include <rfl/json/load.hpp>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace MPL::Config
@@ -40,16 +42,11 @@ namespace MPL::Config
         MPL::API::MMSF::Interface* mmsfAPI = nullptr;
         MPL::API::MMSF::IEDIDCache* mmsfEDID = nullptr;
     };
+
     template <typename T>
         requires Named<T> && Patch<T>
-    void LoadConfigFormID(typename T::Patch* form)
+    void LoadConfig(typename T::Patch* form)
     {
-        const auto* source = form ? form->GetFile(0) : nullptr;
-        if (!source)
-        {
-            return;
-        }
-        auto stat = StatData::GetSingleton();
         static std::vector<std::string> valid_files = RE::TESDataHandler::GetSingleton()->files |
                                                       std::views::filter([](RE::TESFile* file)
                                                           {
@@ -58,6 +55,12 @@ namespace MPL::Config
                                                       std::views::transform([](RE::TESFile* file)
                                                           { return std::string(file->GetFilename()); }) |
                                                       std::ranges::to<std::vector>();
+        const auto* source = form ? form->GetFile(0) : nullptr;
+        if (!source)
+        {
+            return;
+        }
+        auto stat = StatData::GetSingleton();
         for (const auto& local_file : valid_files)
         {
             std::filesystem::path folder_name = std::filesystem::current_path() / "Data" / "Luma" / T::Name / local_file / source->GetFilename();

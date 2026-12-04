@@ -1,7 +1,10 @@
 #pragma once
+#include <Config/ObjectRef.h>
 #include <Config/Common.h>
 #include <Config/Templates.h>
+#include <LumaAPI.h>
 #include <optional>
+#include <string_view>
 namespace MPL::DynaForm::Cell
 {
     struct Flags
@@ -44,7 +47,7 @@ namespace MPL::DynaForm::Cell
         }
         static Flags From(Patch* itm)
         {
-            return{
+            return {
                 .IsInteriorCell = (*itm & RE::TESObjectCELL::Flag::kIsInteriorCell).underlying() != 0,
                 .HasWater = (*itm & RE::TESObjectCELL::Flag::kHasWater).underlying() != 0,
                 .CanTravelFromHere = (*itm & RE::TESObjectCELL::Flag::kCanTravelFromHere).underlying() != 0,

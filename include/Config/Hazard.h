@@ -1,4 +1,4 @@
-#include "Config/Common.h"
+#include <Config/Common.h>
 namespace MPL::DynaForm::Hazard {
     struct HazardData {
         using Patch = RE::BGSHazardData;

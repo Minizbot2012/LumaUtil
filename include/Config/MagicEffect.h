@@ -1,5 +1,5 @@
 #pragma once
-#include "Config/Common.h"
+#include <Config/Common.h>
 #include <optional>
 namespace MPL::DynaForm::MagicEffect {
     struct EffectSettingData {

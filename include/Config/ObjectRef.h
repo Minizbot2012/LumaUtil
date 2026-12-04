@@ -1,5 +1,6 @@
 #pragma once
 #include <Config/Common.h>
+#include <SKSE/API.h>
 #include <optional>
 namespace MPL::DynaForm::ObjectRef
 {
@@ -68,4 +69,4 @@ namespace MPL::DynaForm::ObjectRef
             return cpy;
         }
     };
-}  // namespace MPL::Config
+}  // namespace MPL::DynaForm::ObjectRef

@@ -1,9 +1,8 @@
-#include "Config.h"
+#include <Config.h>
 #include <DetailedLogging.h>
 #include <Hooking.h>
 #include <Hooks.h>
 #include <LumaService.h>
-#include <RE/B/BGSHazard.h>
 namespace MPL::Hooks
 {
     struct InitCELL
@@ -19,7 +18,7 @@ namespace MPL::Hooks
                     "Loading Cell {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                MPL::Config::LoadConfigFormID<DynaForm::Cell::TESObjectCELL>(a_ref);
+                MPL::Config::LoadConfig<DynaForm::Cell::TESObjectCELL>(a_ref);
             }
             LumaService::NotifyCellInitialized(a_ref);
         }
@@ -43,7 +42,7 @@ namespace MPL::Hooks
                     "Loading IS {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                MPL::Config::LoadConfigFormID<DynaForm::ImageSpace::TESImageSpace>(a_ref);
+                MPL::Config::LoadConfig<DynaForm::ImageSpace::TESImageSpace>(a_ref);
             }
         }
         static void post_hook()
@@ -66,7 +65,7 @@ namespace MPL::Hooks
                     "Loading ObjRef {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                MPL::Config::LoadConfigFormID<DynaForm::ObjectRef::TESObjectREFR>(a_ref);
+                MPL::Config::LoadConfig<DynaForm::ObjectRef::TESObjectREFR>(a_ref);
             }
             LumaService::NotifyReferenceInitialized(a_ref);
         }
@@ -90,7 +89,7 @@ namespace MPL::Hooks
                     "Loading TMPL {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                MPL::Config::LoadConfigFormID<DynaForm::Template::BGSLightingTemplate>(a_ref);
+                MPL::Config::LoadConfig<DynaForm::Template::BGSLightingTemplate>(a_ref);
             }
         }
         static void post_hook()
@@ -113,7 +112,7 @@ namespace MPL::Hooks
                     "Loading Light {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                MPL::Config::LoadConfigFormID<DynaForm::Lights::TESObjectLIGH>(a_ref);
+                MPL::Config::LoadConfig<DynaForm::Lights::TESObjectLIGH>(a_ref);
             }
         }
         static void post_hook()
@@ -136,7 +135,7 @@ namespace MPL::Hooks
                     "Loading MagicEffect {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                MPL::Config::LoadConfigFormID<DynaForm::MagicEffect::EffectSetting>(a_ref);
+                MPL::Config::LoadConfig<DynaForm::MagicEffect::EffectSetting>(a_ref);
             }
         }
         static void post_hook()
@@ -159,7 +158,7 @@ namespace MPL::Hooks
                     "Loading Projectile {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                MPL::Config::LoadConfigFormID<DynaForm::Projectile::BGSProjectile>(a_ref);
+                MPL::Config::LoadConfig<DynaForm::Projectile::BGSProjectile>(a_ref);
             }
         }
         static void post_hook()
@@ -182,7 +181,7 @@ namespace MPL::Hooks
                     "Loading WorldSpace {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                Config::LoadConfigFormID<DynaForm::Worldspace::TESWorldSpace>(a_ref);
+                Config::LoadConfig<DynaForm::Worldspace::TESWorldSpace>(a_ref);
             }
         }
         static void post_hook()
@@ -205,7 +204,7 @@ namespace MPL::Hooks
                     "Loading Explosion {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                Config::LoadConfigFormID<DynaForm::Explosion::BGSExplosion>(a_ref);
+                Config::LoadConfig<DynaForm::Explosion::BGSExplosion>(a_ref);
             }
         }
         static void post_hook()
@@ -227,7 +226,7 @@ namespace MPL::Hooks
                     "Loading Hazard {:06X}:{}",
                     a_ref->GetLocalFormID(),
                     source->GetFilename());
-                Config::LoadConfigFormID<DynaForm::Hazard::Hazard>(a_ref);
+                Config::LoadConfig<DynaForm::Hazard::Hazard>(a_ref);
             }
             return;
         }

@@ -5,6 +5,7 @@
 #include <LumaService.h>
 #include <Papyrus.h>
 #include <Plugin.h>
+#include <SKSE/Interfaces.h>
 void OnSKSEMessage(SKSE::MessagingInterface::Message* a_message)
 {
     if (!a_message)
