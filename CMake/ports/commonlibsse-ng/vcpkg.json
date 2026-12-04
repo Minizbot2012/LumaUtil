@@ -17,6 +17,6 @@
     "rapidcsv",
     "spdlog",
     "xbyak",
-    "fmt"
+    "commonlib-shared"
   ]
 }
